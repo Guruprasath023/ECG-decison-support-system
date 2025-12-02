@@ -1,0 +1,29 @@
+import pandas as pd
+
+# Load your CSV
+path = r"D:\USER FILES PLS DONT DELETE\Downloads\test_input_ecg.csv"
+df = pd.read_csv(path)
+
+# All required columns by the model
+required_cols = [
+    "0_pre-RR","0_post-RR","0_pPeak","0_tPeak","0_rPeak","0_sPeak","0_qPeak",
+    "0_qrs_interval","0_pq_interval","0_qt_interval","0_st_interval",
+    "0_qrs_morph0","0_qrs_morph1","0_qrs_morph2","0_qrs_morph3","0_qrs_morph4",
+    "1_pre-RR","1_post-RR","1_pPeak","1_tPeak","1_rPeak","1_sPeak","1_qPeak",
+    "1_qrs_interval","1_pq_interval","1_qt_interval","1_st_interval",
+    "1_qrs_morph0","1_qrs_morph1","1_qrs_morph2","1_qrs_morph3","1_qrs_morph4"
+]
+
+# Add missing columns with default 0.0
+for col in required_cols:
+    if col not in df.columns:
+        df[col] = 0.0
+
+# Reorder columns to match expected order
+df = df[required_cols] if "type" not in df.columns else df[["type"] + required_cols]
+
+# Save new fixed CSV
+fixed_path = r"D:\USER FILES PLS DONT DELETE\Downloads\test_input_ecg_fixed.csv"
+df.to_csv(fixed_path, index=False)
+
+print("✅ Fixed CSV saved at:", fixed_path)
